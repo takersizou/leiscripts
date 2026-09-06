@@ -9,6 +9,7 @@ echo "3) Grabar pantalla con Audio interno con Mic + Controles Avanzados de Audi
 echo "4) Grabar Webcam sin Audio interno sin Mic"
 echo "5) default"
 echo "6) Grabar pantalla con Audio Interno con Mic + Controles Avanzados de Audio para Videojuegos Pesados en Pc Recursos Bajos/Medios"
+echo "7) Grabar pantalla con Audio Interno con Mic + Controles Avanzados de Audio, con el Mic en un archivo de audio (.wav) separado del video"
 
 read -p "¿Con qué opción deseas comenzar dotREC?: " opcion
 
@@ -30,6 +31,9 @@ case $opcion in
         ;;
     6)
         "$HOME/./dotrecscripts/dotreccontrolesavanzadosBasicoVideojuegos.sh"
+	;;
+    7)
+        "$HOME/./dotrecscripts/dotreccontrolesavanzadosSeparado.sh"
 	;;
     *)
         echo "Opción inválida"
