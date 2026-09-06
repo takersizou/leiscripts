@@ -31,6 +31,8 @@ if "%volmic%"=="" set volmic=5
 if "%volsystem%"=="" set volsystem=0
 if "%nombregrabacion%"=="" set nombregrabacion=output
 
+mkdir "%nombregrabacion%" 2>nul
+
 ffmpeg ^
 -f dshow ^
 -i audio="%audioMicWin%" ^
@@ -50,6 +52,6 @@ ffmpeg ^
 -crf 18 ^
 -c:a aac ^
 -b:a 192k ^
-"%nombregrabacion%.mkv"
+"%nombregrabacion%\%nombregrabacion%.mkv"
 
 pause

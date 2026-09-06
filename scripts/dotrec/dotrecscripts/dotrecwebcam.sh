@@ -25,4 +25,7 @@ nombregrabacionfinal=${nombrearchivowebcam:-webcam-$(date +%Y%m%d_%H%M%S)}
 
 webcamFormat=mkv
 
-ffmpeg -f v4l2 -framerate $fpscamarafinal -video_size 1366x768 -i /dev/$dispositivoDeVideo -vf "hflip" "$nombregrabacionfinal.$webcamFormat"
+carpetagrabacion="$nombregrabacionfinal"
+mkdir -p "$carpetagrabacion"
+
+ffmpeg -f v4l2 -framerate $fpscamarafinal -video_size 1366x768 -i /dev/$dispositivoDeVideo -vf "hflip" "$carpetagrabacion/$nombregrabacionfinal.$webcamFormat"

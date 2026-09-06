@@ -35,6 +35,9 @@ nombregrabacionfinal=output-$(date +%Y%m%d_%H%M%S)
 
 videoformat=$(grep '^videoformat=' ~/.defaultdotrec.txt | cut -d'=' -f2 | tr -d '"')
 
+carpetagrabacion="$nombregrabacionfinal"
+mkdir -p "$carpetagrabacion"
+
 ffmpeg \
  -f pulse -i "$audiomic" \
  -f pulse -i "$audiosistema" \
@@ -46,4 +49,4 @@ ffmpeg \
  -map 2:v -map "[audio_final]" \
  -c:v libx264 -preset veryfast -crf 18 \
  -c:a aac -b:a 192k \
- "$nombregrabacionfinal.$videoformat"
+ "$carpetagrabacion/$nombregrabacionfinal.$videoformat"

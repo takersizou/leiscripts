@@ -28,6 +28,9 @@ read -p "Nombre de archivo: " nombregrabacion
 
 nombregrabacionfinal=${nombregrabacion:-output-$(date +%Y%m%d_%H%M%S)}
 
+carpetagrabacion="$nombregrabacionfinal"
+mkdir -p "$carpetagrabacion"
+
 # Resolución de salida deseada
 output_res="1920:1080"
 
@@ -43,4 +46,4 @@ ffmpeg \
  -vf "scale=$output_res:flags=lanczos,format=yuv420p" \
  -c:v libx264 -preset veryfast -crf 18 \
  -c:a aac -b:a 192k \
- "$nombregrabacionfinal.mkv"
+ "$carpetagrabacion/$nombregrabacionfinal.mkv"

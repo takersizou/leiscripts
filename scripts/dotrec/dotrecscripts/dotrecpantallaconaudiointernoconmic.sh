@@ -24,6 +24,9 @@ read -p "Nombre de archivo: " nombregrabacion
 
 nombregrabacionfinal=${nombregrabacion:-output-$(date +%Y%m%d_%H%M%S)}
 
+carpetagrabacion="$nombregrabacionfinal"
+mkdir -p "$carpetagrabacion"
+
 ffmpeg \
   -f pulse -i "$audiomic" \
   -f pulse -i "$audiosistema" \
@@ -31,4 +34,4 @@ ffmpeg \
   -filter_complex amix=inputs=2 \
   -c:v libx264 -preset veryfast -crf 18 \
   -c:a aac -b:a 192k \
-  "$nombregrabacionfinal.mkv"
+  "$carpetagrabacion/$nombregrabacionfinal.mkv"
