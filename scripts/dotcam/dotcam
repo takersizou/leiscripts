@@ -14,7 +14,7 @@ read -rp "Dispositivo de video (/dev/): " dispositivoDeVideo
 echo
 read -rp "Width (default: 320): " width
 
-width=${width:-320}
+width=${width:-390}
 
 if ! [[ "$width" =~ ^[1-9][0-9]*$ ]] || (( ${#width} > 5 || width > 8192 )); then
     echo "Ancho inválido."
