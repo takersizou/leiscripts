@@ -10,6 +10,7 @@ echo "4) Grabar Webcam sin Audio interno sin Mic"
 echo "5) default"
 echo "6) Grabar pantalla con Audio Interno con Mic + Controles Avanzados de Audio para Videojuegos Pesados en Pc Recursos Bajos/Medios"
 echo "7) Grabar pantalla con Audio Interno con Mic + Controles Avanzados de Audio, con el Mic en un archivo de audio (.wav) separado del video"
+echo "8) Stream to YouTube Live (Advanced Controls)"
 
 read -p "¿Con qué opción deseas comenzar dotREC?: " opcion
 
@@ -35,6 +36,9 @@ case $opcion in
     7)
         "$HOME/./dotrecscripts/dotreccontrolesavanzadosSeparado.sh"
 	;;
+    8)
+        "$HOME/dotrecscripts/dotrecstreamyoutube.sh"
+        ;;
     *)
         echo "Opción inválida"
         exit 1
