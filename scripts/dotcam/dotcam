@@ -3,16 +3,25 @@
 clear
 
 echo
-echo "Lista de Dispositivos de video"
+echo "Lista de dispositivos de video"
 echo
 
 ls /dev/video*
 
 echo
-echo "¿Qué dispositivo de video deseas usar?"
-echo "/dev/"
+read -rp "Dispositivo de video (/dev/): " dispositivoDeVideo
 
-read dispositivoDeVideo
+echo
+read -rp "Width (default: 320): " width
 
-#ffplay -vf "hflip" -window_title webcam /dev/$dispositivoDeVideo
-ffplay -noborder -alwaysontop -vf "hflip" /dev/$dispositivoDeVideo
+width=${width:-320}
+
+if ! [[ "$width" =~ ^[1-9][0-9]*$ ]] || (( ${#width} > 5 || width > 8192 )); then
+    echo "Ancho inválido."
+    exit 1
+fi
+
+ffplay -noborder -alwaysontop \
+    -x "$width" \
+    -vf "hflip" \
+    "/dev/$dispositivoDeVideo"
