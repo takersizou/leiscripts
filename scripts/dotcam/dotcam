@@ -11,17 +11,74 @@ ls /dev/video*
 echo
 read -rp "Dispositivo de video (/dev/): " dispositivoDeVideo
 
+if [[ ! "$dispositivoDeVideo" =~ ^video[0-9]+$ ]] ||
+   [[ ! -e "/dev/$dispositivoDeVideo" ]]; then
+    echo "Dispositivo inválido."
+    exit 1
+fi
+
 echo
-read -rp "Width (default: 320): " width
+read -rp "Width (default: 390): " width
 
 width=${width:-390}
 
-if ! [[ "$width" =~ ^[1-9][0-9]*$ ]] || (( ${#width} > 5 || width > 8192 )); then
+if ! [[ "$width" =~ ^[1-9][0-9]*$ ]] ||
+   (( ${#width} > 5 || 10#$width > 8192 )); then
     echo "Ancho inválido."
     exit 1
 fi
 
+width=$((10#$width))
+
+echo
+read -rp "Crop height (e.g 245) (Enter = no crop): " height
+
+filter="hflip"
+
+if [[ -n "$height" ]]; then
+
+    if ! [[ "$height" =~ ^[1-9][0-9]*$ ]] ||
+       (( ${#height} > 5 || 10#$height > 8192 )); then
+        echo "Altura inválida."
+        exit 1
+    fi
+
+    height=$((10#$height))
+
+    echo
+    echo "¿Desde dónde deseas recortar?"
+    echo "1) Top"
+    echo "2) Bottom"
+    echo "3) Both (center)"
+    echo
+
+    read -rp "Crop position (default: 3): " position
+
+    position=${position:-3}
+
+    case "$position" in
+        1)
+            # Recorta desde arriba
+            crop_y="ih-oh"
+            ;;
+        2)
+            # Recorta desde abajo
+            crop_y="0"
+            ;;
+        3)
+            # Recorta desde ambos extremos
+            crop_y="(ih-oh)/2"
+            ;;
+        *)
+            echo "Posición inválida."
+            exit 1
+            ;;
+    esac
+
+    filter="hflip,scale=${width}:-2,crop=iw:min(ih\\,${height}):0:${crop_y}"
+fi
+
 ffplay -noborder -alwaysontop \
     -x "$width" \
-    -vf "hflip" \
+    -vf "$filter" \
     "/dev/$dispositivoDeVideo"
